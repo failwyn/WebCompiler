@@ -12,7 +12,7 @@
     <NoPackageAnalysis>true</NoPackageAnalysis>
     <!-- forces SDK to copy dependencies into build output to make packing easier -->
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-    <Authors>Mads Kristensen, Jason Moore</Authors>
+    <Authors>Mads Kristensen, Jason Moore, Kristian Oye</Authors>
     <RepositoryUrl>https://github.com/failwyn/WebCompiler</RepositoryUrl>
       <VersionPrefix>1.14.17</VersionPrefix>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
