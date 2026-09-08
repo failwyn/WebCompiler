@@ -9,8 +9,23 @@ namespace WebCompiler
     /// <summary>
     /// Represents a configuration object used by the compilers.
     /// </summary>
-    public class Config
+    public class ConfigEntry
     {
+        public ConfigEntry() { }
+
+        internal ConfigEntry(ConfigEntry c)
+        {
+            FileName = c.FileName;
+            OutputFile = c.OutputFile;
+            InputFile = c.InputFile;
+            Minify = c.Minify != null ? new Dictionary<string, object>(c.Minify) : null;
+            IncludeInProject = c.IncludeInProject;
+            SourceMap = c.SourceMap;
+            OutputUTF8Identifier = c.OutputUTF8Identifier;
+            Options = c.Options != null ? new Dictionary<string, object>(c.Options) : null;
+            Output = c.Output;
+        }
+
         /// <summary>
         /// The file path to the configuration file.
         /// </summary>
@@ -151,7 +166,7 @@ namespace WebCompiler
             if (obj.GetType() != GetType()) return false;
             if (obj == this) return true;
 
-            Config other = (Config)obj;
+            ConfigEntry other = (ConfigEntry)obj;
 
             return GetHashCode() == other.GetHashCode();
         }
@@ -167,21 +182,21 @@ namespace WebCompiler
         /// <summary>For the JSON.NET serializer</summary>
         public bool ShouldSerializeIncludeInProject()
         {
-            Config config = new Config();
+            ConfigEntry config = new ConfigEntry();
             return IncludeInProject != config.IncludeInProject;
         }
 
         /// <summary>For the JSON.NET serializer</summary>
         public bool ShouldSerializeMinify()
         {
-            Config config = new Config();
+            ConfigEntry config = new ConfigEntry();
             return !DictionaryEqual(Minify, config.Minify, null);
         }
 
         /// <summary>For the JSON.NET serializer</summary>
         public bool ShouldSerializeOptions()
         {
-            Config config = new Config();
+            ConfigEntry config = new ConfigEntry();
             return !DictionaryEqual(Options, config.Options, null);
         }
 

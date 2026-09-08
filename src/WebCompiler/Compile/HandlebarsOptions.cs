@@ -17,7 +17,7 @@ namespace WebCompiler
         /// <summary>
         /// Load the settings from the config object
         /// </summary>
-        protected override void LoadSettings(Config config)
+        protected override void LoadSettings(ConfigEntry config)
         {
             base.LoadSettings(config);
 

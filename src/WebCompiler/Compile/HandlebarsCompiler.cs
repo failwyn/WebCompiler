@@ -22,7 +22,7 @@ namespace WebCompiler
             _path = path;
         }
 
-        public CompilerResult Compile(Config config)
+        public CompilerResult Compile(ConfigEntry config)
         {
             string baseFolder = Path.GetDirectoryName(config.FileName);
             string inputFile = Path.Combine(baseFolder, config.InputFile);
@@ -121,7 +121,7 @@ namespace WebCompiler
             return result;
         }
 
-        private void RunCompilerProcess(Config config, FileInfo info)
+        private void RunCompilerProcess(ConfigEntry config, FileInfo info)
         {
             string arguments = ConstructArguments(config);
 
@@ -152,7 +152,7 @@ namespace WebCompiler
             }
         }
 
-        private string ConstructArguments(Config config)
+        private string ConstructArguments(ConfigEntry config)
         {
             string arguments = "";
 

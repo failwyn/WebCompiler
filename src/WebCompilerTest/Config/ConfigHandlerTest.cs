@@ -31,7 +31,7 @@ namespace WebCompilerTest.Config
         [TestMethod, TestCategory("Config")]
         public void AddConfig()
         {
-            var newConfig = new WebCompiler.Config();
+            var newConfig = new WebCompiler.ConfigEntry();
             const string newInputFileName = "newInputFile";
             newConfig.InputFile = newInputFileName;
 
@@ -45,7 +45,7 @@ namespace WebCompilerTest.Config
         [TestMethod, TestCategory("Config")]
         public void NonExistingConfigFileShouldReturnEmptyList()
         {
-            var expectedResult = Enumerable.Empty<WebCompiler.Config>();
+            var expectedResult = Enumerable.Empty<ConfigEntry>();
 
             var result = ConfigHandler.GetConfigs("../NonExistingFile.config");
 

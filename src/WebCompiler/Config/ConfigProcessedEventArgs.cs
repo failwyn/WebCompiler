@@ -13,7 +13,7 @@ namespace WebCompiler
         /// <param name="config">The configuration object being processed.</param>
         /// <param name="amountProcessed">The amount of completed configs in the .json file.</param>
         /// <param name="total">Total number of configs in the .json file</param>
-        public ConfigProcessedEventArgs(Config config, int amountProcessed, int total)
+        public ConfigProcessedEventArgs(ConfigEntry config, int amountProcessed, int total)
         {
             Config = config;
             AmountProcessed = amountProcessed;
@@ -23,7 +23,7 @@ namespace WebCompiler
         /// <summary>
         /// The Config object used by the compiler.
         /// </summary>
-        public Config Config { get; set; }
+        public ConfigEntry Config { get; set; }
 
         /// <summary>
         /// The amount of completed configs in the .json file.

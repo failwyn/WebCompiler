@@ -5,6 +5,15 @@ using System.Linq;
 
 namespace WebCompiler
 {
+    class DummySettings : ICompilerBuildTaskSettings
+    {
+        public string Configuration { get; set; }
+
+        public string FileName { get; set; }
+
+        public string StartupDirectory { get; set; }
+    }
+
     class Program
     {
         static int Main(params string[] args)
@@ -50,8 +59,21 @@ namespace WebCompiler
             FileMinifier.AfterWritingGzipFile += (s, e) => { Console.WriteLine($"  \x1B[32mGZipped"); };
         }
 
-        private static IEnumerable<Config> GetConfigs(string configPath, string file)
+        private static IEnumerable<ConfigEntry> GetConfigs(string configPath, string file)
         {
+            //string configName = Environment.GetEnvironmentVariable("Configuration");
+            //string startupDir = Environment.GetEnvironmentVariable("MSBuildStartupDirectory");
+            //ICompilerBuildTaskSettings settings = null;
+
+            //if (!string.IsNullOrWhiteSpace(configName) || !string.IsNullOrWhiteSpace(startupDir))
+            //{
+            //    settings = new DummySettings
+            //    {
+            //        Configuration = configName,
+            //        StartupDirectory = startupDir
+            //    };
+            //}
+
             var configs = ConfigHandler.GetConfigs(configPath);
 
             if (configs == null || !configs.Any())

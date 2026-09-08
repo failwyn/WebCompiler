@@ -2,6 +2,6 @@
 {
     internal interface ICompiler
     {
-        CompilerResult Compile(Config config);
+        CompilerResult Compile(ConfigEntry config);
     }
 }

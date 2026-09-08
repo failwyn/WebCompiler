@@ -14,7 +14,7 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <Authors>Mads Kristensen, Jason Moore</Authors>
     <RepositoryUrl>https://github.com/failwyn/WebCompiler</RepositoryUrl>
-    <Version>1.14.15</Version>
+      <VersionPrefix>1.14.17</VersionPrefix>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>

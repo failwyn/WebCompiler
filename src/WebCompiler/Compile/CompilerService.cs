@@ -10,7 +10,7 @@ namespace WebCompiler
     /// </summary>
     public static class CompilerService
     {
-        internal const string Version = "1.14.15";
+        internal const string Version = "1.14.17";
         private static readonly string _path = Path.Combine(Path.GetTempPath(), "WebCompiler" + Version);
         private static object _syncRoot = new object(); // Used to lock on the initialize step
 
@@ -29,7 +29,7 @@ namespace WebCompiler
             return AllowedExtensions.Contains(ext);
         }
 
-        internal static ICompiler GetCompiler(Config config)
+        internal static ICompiler GetCompiler(ConfigEntry config)
         {
             string ext = Path.GetExtension(config.InputFile).ToUpperInvariant();
             ICompiler compiler = null;
