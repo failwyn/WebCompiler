@@ -8,7 +8,7 @@ namespace WebCompilerTest.Config
     [TestClass]
     public class ConfigTest
     {
-        private WebCompiler.Config _config;
+        private WebCompiler.ConfigEntry _config;
 
         private const string dummyConfigFile = "../../artifacts/config/dummy.json";
         private const string inputFile = "../../artifacts/config/compilationrequired.scss";
@@ -31,7 +31,7 @@ namespace WebCompilerTest.Config
         {
             var configFileInfo = new FileInfo(dummyConfigFile);
 
-            _config = new WebCompiler.Config
+            _config = new WebCompiler.ConfigEntry
             {
                 FileName = configFileInfo.FullName,
                 InputFile = _inputFileInfo.FullName,

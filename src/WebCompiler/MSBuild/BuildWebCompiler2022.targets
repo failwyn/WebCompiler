@@ -2,14 +2,17 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <_WebCompilerTaskAssembly Condition="'$(MSBuildRuntimeType)' == 'Core'">..\tools\netstandard2.1\WebCompiler.dll</_WebCompilerTaskAssembly>
-        <_WebCompilerTaskAssembly Condition="'$(MSBuildRuntimeType)' != 'Core'">..\tools\net4.8\WebCompiler.exe</_WebCompilerTaskAssembly>
+        <_WebCompilerTaskAssembly Condition="'$(MSBuildRuntimeType)' != 'Core'">..\tools\net48\WebCompiler.exe</_WebCompilerTaskAssembly>
     </PropertyGroup>
 
     <UsingTask AssemblyFile="$(_WebCompilerTaskAssembly)" TaskName="WebCompiler.CompilerBuildTask"/>
     <UsingTask AssemblyFile="$(_WebCompilerTaskAssembly)" TaskName="WebCompiler.CompilerCleanTask"/>
 
     <Target Name="WebCompile" BeforeTargets="BundleMinify;PrepareForBuild" Condition="'$(RunWebCompiler)' != 'False'">
-        <WebCompiler.CompilerBuildTask FileName="$(MSBuildProjectDirectory)\compilerconfig.json" />
+        <WebCompiler.CompilerBuildTask 
+            Configuration="$(Configuration)" 
+            FileName="$(MSBuildProjectDirectory)\compilerconfig.json"
+            StartupDirectory="$(MSBuildStartupDirectory)" />
     </Target>
     <Target Name="WebCompileClean" AfterTargets="CoreClean" Condition="'$(RunWebCompiler)' != 'False'">
         <WebCompiler.CompilerCleanTask FileName="$(MSBuildProjectDirectory)\compilerconfig.json" />

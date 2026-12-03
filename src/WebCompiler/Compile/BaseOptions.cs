@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using WebCompiler.Config;
 
 namespace WebCompiler
 {
@@ -13,9 +15,33 @@ namespace WebCompiler
         /// <summary>
         /// Loads the options based on the config object
         /// </summary>
-        public static T FromConfig(Config config)
+        public static T FromConfig(ConfigEntry config)
         {
+            ConfigMsBuild msBuildConfig = config as ConfigMsBuild;
             string defaultFile = config.FileName + ".defaults";
+
+            if (msBuildConfig != null)
+            {
+                List<string> configsToTry = new List<string> {
+                    defaultFile.Replace(".defaults", $".{msBuildConfig.Configuration}"),
+                    defaultFile,
+                };
+                if (!string.IsNullOrEmpty(msBuildConfig.StartupDirectory))
+                {
+                    configsToTry.Add($"{msBuildConfig.StartupDirectory}\\" + 
+                        defaultFile.Replace(".defaults", $".{msBuildConfig.Configuration}"));
+                    configsToTry.Add($"{msBuildConfig.StartupDirectory}\\{defaultFile}");
+                }
+
+                foreach(string fileToTry in configsToTry)
+                {
+                    if (File.Exists(fileToTry))                        
+                    { 
+                        defaultFile = fileToTry; 
+                        break; 
+                    }
+                }
+            }
 
             T options = new T();
 
@@ -48,7 +74,7 @@ namespace WebCompiler
         /// <summary>
         /// Load the settings from the config object
         /// </summary>
-        protected virtual void LoadSettings(Config config)
+        protected virtual void LoadSettings(ConfigEntry config)
         {
             var sourceMap = GetValue(config, "sourceMap");
             if (sourceMap != null)
@@ -64,7 +90,7 @@ namespace WebCompiler
         /// <summary>
         /// Gets a value from a string keyed dictionary
         /// </summary>
-        protected string GetValue(Config config, string key)
+        protected string GetValue(ConfigEntry config, string key)
         {
             if (config.Options.ContainsKey(key))
                 return config.Options[key].ToString();

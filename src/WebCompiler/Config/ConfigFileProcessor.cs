@@ -20,8 +20,9 @@ namespace WebCompiler
         /// <param name="configFile">The absolute or relative file path to compilerconfig.json</param>
         /// <param name="configs">Optional configuration items in the config file</param>
         /// <param name="force">Forces compilation of all config items.</param>
+        /// <param name="isMsBuild">Indicates if the process is being run from MSBuild.</param>
         /// <returns>A list of compiler results.</returns>
-        public IEnumerable<CompilerResult> Process(string configFile, IEnumerable<Config> configs = null, bool force = false)
+        public IEnumerable<CompilerResult> Process(string configFile, IEnumerable<ConfigEntry> configs = null, bool force = false, ICompilerBuildTaskSettings buildSettings = null)
         {
             if (_processing.Contains(configFile))
                 return Enumerable.Empty<CompilerResult>();
@@ -32,12 +33,12 @@ namespace WebCompiler
             try
             {
                 FileInfo info = new FileInfo(configFile);
-                configs = configs ?? ConfigHandler.GetConfigs(configFile);
+                configs = configs ?? ConfigHandler.GetConfigs(configFile, buildSettings);
 
                 if (configs.Any())
                     OnConfigProcessed(configs.First(), 0, configs.Count());
 
-                foreach (Config config in configs)
+                foreach (ConfigEntry config in configs)
                 {
                     if (force || config.CompilationRequired())
                     {
@@ -110,7 +111,7 @@ namespace WebCompiler
                 var configs = ConfigHandler.GetConfigs(configFile);
 
                 // Compile if the file if it's referenced directly in compilerconfig.json
-                foreach (Config config in configs)
+                foreach (ConfigEntry config in configs)
                 {
                     string input = Path.Combine(folder, config.InputFile.Replace("/", "\\"));
 
@@ -144,7 +145,7 @@ namespace WebCompiler
                     {
                         string sourceExtension = Path.GetExtension(sourceFile);
 
-                        foreach (Config config in configs)
+                        foreach (ConfigEntry config in configs)
                         {
                             string inputExtension = Path.GetExtension(config.InputFile);
 
@@ -161,15 +162,15 @@ namespace WebCompiler
         /// <summary>
         /// Returns a collection of config objects that all contain the specified sourceFile
         /// </summary>
-        public static IEnumerable<Config> IsFileConfigured(string configFile, string sourceFile)
+        public static IEnumerable<ConfigEntry> IsFileConfigured(string configFile, string sourceFile)
         {
             try
             {
                 var configs = ConfigHandler.GetConfigs(configFile);
                 string folder = Path.GetDirectoryName(configFile);
-                List<Config> list = new List<Config>();
+                List<ConfigEntry> list = new List<ConfigEntry>();
 
-                foreach (Config config in configs)
+                foreach (ConfigEntry config in configs)
                 {
                     string input = Path.Combine(folder, config.InputFile.Replace("/", "\\"));
 
@@ -185,7 +186,7 @@ namespace WebCompiler
             }
         }
 
-        private CompilerResult ProcessConfig(string baseFolder, Config config)
+        private CompilerResult ProcessConfig(string baseFolder, ConfigEntry config)
         {
             ICompiler compiler = CompilerService.GetCompiler(config);
 
@@ -242,7 +243,7 @@ namespace WebCompiler
             return result;
         }
 
-        private static bool AdjustRelativePaths(Config config)
+        private static bool AdjustRelativePaths(ConfigEntry config)
         {
             if (!config.Options.ContainsKey("relativeUrls"))
                 return true;
@@ -250,7 +251,7 @@ namespace WebCompiler
             return config.Options["relativeUrls"].ToString() == "True";
         }
 
-        private void OnBeforeProcess(Config config, string baseFolder, bool containsChanges)
+        private void OnBeforeProcess(ConfigEntry config, string baseFolder, bool containsChanges)
         {
             if (BeforeProcess != null)
             {
@@ -258,7 +259,7 @@ namespace WebCompiler
             }
         }
 
-        private void OnConfigProcessed(Config config, int amountProcessed, int total)
+        private void OnConfigProcessed(ConfigEntry config, int amountProcessed, int total)
         {
             if (ConfigProcessed != null)
             {
@@ -266,7 +267,7 @@ namespace WebCompiler
             }
         }
 
-        private void OnAfterProcess(Config config, string baseFolder, bool containsChanges)
+        private void OnAfterProcess(ConfigEntry config, string baseFolder, bool containsChanges)
         {
             if (AfterProcess != null)
             {

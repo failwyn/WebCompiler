@@ -14,7 +14,7 @@ namespace WebCompiler
         /// </summary>
         /// <param name="config"></param>
         /// <returns>CodeSettings based on the config file.</returns>
-        public static CodeSettings GetSettings(Config config)
+        public static CodeSettings GetSettings(ConfigEntry config)
         {
             LoadDefaultSettings(config, "javascript");
 

@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "WebCompiler": {
+      "commandName": "Project",
+      "commandLineArgs": "compilerconfig.json",
+      "workingDirectory": "C:\\SourceCode\\Ratings\\Website\\Ratings.Web.Data",
+      "environmentVariables": {
+        "Configuration": "Debug",
+        "MSBuildStartupDirectory": "C:\\SourceCode\\Ratings"
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ namespace WebCompiler
     {
         private static readonly Regex _rxUrl = new Regex(@"url\s*\(\s*([""']?)([^:)]+)\1\s*\)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-        public static string Adjust(string content, Config config)
+        public static string Adjust(string content, ConfigEntry config)
         {
             string cssFileContents = content;
             string absoluteOutputPath = config.GetAbsoluteOutputFile().FullName;

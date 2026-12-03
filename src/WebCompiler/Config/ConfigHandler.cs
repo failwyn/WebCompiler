@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Newtonsoft.Json;
+using WebCompiler.Config;
 
 namespace WebCompiler
 {
@@ -16,10 +17,10 @@ namespace WebCompiler
         /// </summary>
         /// <param name="fileName">The file path of the configuration file.</param>
         /// <param name="config">The compiler config object to add to the configration file.</param>
-        public void AddConfig(string fileName, Config config)
+        public void AddConfig(string fileName, ConfigEntry config)
         {
-            IEnumerable<Config> existing = GetConfigs(fileName);
-            List<Config> configs = new List<Config>();
+            IEnumerable<ConfigEntry> existing = GetConfigs(fileName);
+            List<ConfigEntry> configs = new List<ConfigEntry>();
             configs.AddRange(existing);
             configs.Add(config);
             config.FileName = fileName;
@@ -37,10 +38,10 @@ namespace WebCompiler
         /// <summary>
         /// Removes the specified config from the file.
         /// </summary>
-        public void RemoveConfig(Config configToRemove)
+        public void RemoveConfig(ConfigEntry configToRemove)
         {
-            IEnumerable<Config> configs = GetConfigs(configToRemove.FileName);
-            List<Config> newConfigs = new List<Config>();
+            IEnumerable<ConfigEntry> configs = GetConfigs(configToRemove.FileName);
+            List<ConfigEntry> newConfigs = new List<ConfigEntry >();
 
             if (configs.Contains(configToRemove))
             {
@@ -95,21 +96,27 @@ namespace WebCompiler
         /// </summary>
         /// <param name="fileName">A relative or absolute file path to the configuration file.</param>
         /// <returns>A list of Config objects.</returns>
-        public static IEnumerable<Config> GetConfigs(string fileName)
+        public static IEnumerable<ConfigEntry> GetConfigs(string fileName, ICompilerBuildTaskSettings buildSettings = null)
         {
             FileInfo file = new FileInfo(fileName);
 
             if (!file.Exists)
-                return Enumerable.Empty<Config>();
+                return Enumerable.Empty<ConfigEntry>()  ;
 
             string content = File.ReadAllText(fileName);
-            var configs = JsonConvert.DeserializeObject<IEnumerable<Config>>(content);
+            var configs = JsonConvert.DeserializeObject<IEnumerable<ConfigEntry>>(content);
             string folder = Path.GetDirectoryName(file.FullName);
 
-            foreach (Config config in configs)
+            //  Convert to build configs 
+            if (buildSettings != null)
             {
-                config.FileName = fileName;
+                configs = configs.Select(c => new ConfigMsBuild(buildSettings, c, fileName));
             }
+            else
+                foreach (ConfigEntry config in configs)
+                {
+                    config.FileName = fileName;
+                }
 
             return configs;
         }

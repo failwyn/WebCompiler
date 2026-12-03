@@ -13,7 +13,7 @@ namespace WebCompiler
         /// <summary>
         /// Loads the options based on the config object
         /// </summary>
-        protected static void LoadDefaultSettings(Config config, string minifierType)
+        protected static void LoadDefaultSettings(ConfigEntry config, string minifierType)
         {
             string defaultFile = config.FileName + ".defaults";
 
@@ -41,7 +41,7 @@ namespace WebCompiler
         /// <summary>
         /// Gets the string value of the minification settings.
         /// </summary>
-        protected static string GetValue(Config config, string key, object defaultValue = null)
+        protected static string GetValue(ConfigEntry config, string key, object defaultValue = null)
         {
             if (config.Minify.ContainsKey(key))
                 return config.Minify[key].ToString();

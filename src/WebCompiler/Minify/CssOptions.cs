@@ -13,7 +13,7 @@ namespace WebCompiler
         /// </summary>
         /// <param name="config"></param>
         /// <returns>CssSettings based on the config file.</returns>
-        public static CssSettings GetSettings(Config config)
+        public static CssSettings GetSettings(ConfigEntry config)
         {
             LoadDefaultSettings(config, "css");
 

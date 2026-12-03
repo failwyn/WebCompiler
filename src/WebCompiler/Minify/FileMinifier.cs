@@ -12,7 +12,7 @@ namespace WebCompiler
     /// </summary>
     public class FileMinifier
     {
-        internal static MinificationResult MinifyFile(Config config)
+        internal static MinificationResult MinifyFile(ConfigEntry config)
         {
             FileInfo file = config.GetAbsoluteOutputFile();
             string extension = file.Extension.ToUpperInvariant();
@@ -29,7 +29,7 @@ namespace WebCompiler
             return null;
         }
 
-        private static MinificationResult MinifyJavaScript(Config config, string file)
+        private static MinificationResult MinifyJavaScript(ConfigEntry config, string file)
         {
             string content = File.ReadAllText(file);
             var settings = JavaScriptOptions.GetSettings(config);
@@ -62,7 +62,7 @@ namespace WebCompiler
             return new MinificationResult(result, null);
         }
 
-        private static MinificationResult MinifyCss(Config config, string file)
+        private static MinificationResult MinifyCss(ConfigEntry config, string file)
         {
             string content = File.ReadAllText(file);
             var settings = CssOptions.GetSettings(config);
@@ -106,7 +106,7 @@ namespace WebCompiler
             return fileName + ext;
         }
 
-        private static void GzipFile(Config config, string sourceFile, bool containsChanges)
+        private static void GzipFile(ConfigEntry config, string sourceFile, bool containsChanges)
         {
             if (!config.Minify.ContainsKey("gzip") || !config.Minify["gzip"].ToString().Equals("true", StringComparison.OrdinalIgnoreCase))
                 return;

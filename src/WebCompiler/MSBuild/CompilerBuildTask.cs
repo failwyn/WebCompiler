@@ -5,22 +5,43 @@ using Microsoft.Build.Utilities;
 
 namespace WebCompiler
 {
+
     /// <summary>
     /// An MSBuild task for running web compilers on a given config file.
     /// </summary>
-    public class CompilerBuildTask : Task
+    public class CompilerBuildTask : Task, ICompilerBuildTaskSettings
     {
+        /// <summary>   
+        /// The build configuration (e.g., Debug or Release)
+        /// </summary>  
+        public string Configuration { get; set; }
+
         /// <summary>
         /// The file path of the compilerconfig.json file
         /// </summary>
         public string FileName { get; set; }
 
         /// <summary>
+        /// The initial directory in the build process. This is used to resolve relative paths in the config file.
+        /// </summary>
+        public string StartupDirectory { get; set; }
+
+        /// <summary>
         /// Execute the Task
         /// </summary>
         public override bool Execute()
         {
-            FileInfo configFile = new FileInfo(FileName);
+            string[] configFilesToTry = new string[] {
+                FileName.Replace(".json", $".{(Configuration ?? "")}.json"),
+                FileName
+            };
+            FileInfo configFile = null;
+
+            foreach (var fn in configFilesToTry)
+            {
+                configFile = new FileInfo(fn);
+                if (configFile.Exists) break;
+            }
 
             if (!configFile.Exists)
             {
@@ -45,7 +66,7 @@ namespace WebCompiler
 
             try
             {
-                var results = processor.Process(configFile.FullName);
+                var results = processor.Process(configFile.FullName, buildSettings: this);
                 bool isSuccessful = true;
 
                 foreach (CompilerResult result in results)

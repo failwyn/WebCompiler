@@ -13,7 +13,7 @@ namespace WebCompiler
         /// <param name="config">The configuration object being processed.</param>
         /// <param name="baseFolder">The base folder of the config file.</param>
         /// <param name="containsChanges">True if there were any changes.</param>
-        public CompileFileEventArgs(Config config, string baseFolder, bool containsChanges)
+        public CompileFileEventArgs(ConfigEntry config, string baseFolder, bool containsChanges)
         {
             ContainsChanges = containsChanges;
             Config = config;
@@ -28,7 +28,7 @@ namespace WebCompiler
         /// <summary>
         /// The Config object used by the compiler.
         /// </summary>
-        public Config Config { get; set; }
+        public ConfigEntry Config { get; set; }
 
         /// <summary>
         /// The base folder of the current execution.
