@@ -3,6 +3,15 @@
 A Visual Studio extension that compiles LESS, Sass Stylus, JSX, ES6 and CoffeeScript
 files.
 
+> **For Sass, WebCondenser is the successor to Web Compiler.**
+> [WebCondenser](https://github.com/failwyn/WebCondenser) compiles `.scss` and `.sass` with Dart Sass, the current Sass implementation, and also bundles and minifies JavaScript and CSS. There is no Node.js to install, and it comes as a Visual Studio extension (2022 and 2026), a NuGet build package and a command-line tool.
+>
+> Your `compilerconfig.json` and `compilerconfig.json.defaults` work as they are: the build package and the command-line tool read them unchanged, and an import command moves them into `webcondenser.json`. Both extensions can stay installed while you move one project at a time.
+>
+> WebCondenser is an **alpha**, so expect rough edges, and it compiles **Sass only**. If you compile LESS, Stylus, JSX, ES6 or CoffeeScript, stay with Web Compiler, which keeps working as before. The [migration notes](https://github.com/failwyn/WebCondenser#coming-from-bundler--minifier-or-web-compiler) list what is different.
+>
+> Get it: [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Failwyn.WebCondenser) · [NuGet build package](https://www.nuget.org/packages/WebCondenser.Build) · [GitHub](https://github.com/failwyn/WebCondenser)
+
 Download the extension at the
 [VS Gallery](https://marketplace.visualstudio.com/items?itemName=Failwyn.WebCompiler64)
 
